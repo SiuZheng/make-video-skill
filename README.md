@@ -6,7 +6,9 @@ give it a topic, and it takes the video through the whole process.
 
 1. **The brief.** Format, voice, look, characters, assets, music and captions.
 2. **The draft** (`plan.md`). Every scene's picture, camera, transitions, lighting, sound and music. A
-   reviewer agent checks it for defects first, and nothing is built until you approve it.
+   reviewer agent checks it for defects first, and nothing is built until you approve it. With it come a
+   check that every narration line follows from the one before, and a storyboard of the story sketched in
+   code.
 3. **The voice.** Gemini TTS, cached per line, then word timings with faster-whisper.
 4. **The build:**
    - a timeline on a "story clock";

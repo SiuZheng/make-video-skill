@@ -1,7 +1,7 @@
 ---
 name: make-video
 description: >-
-  Make a YouTube video end to end with the videokit toolkit (Remotion, code-drawn animation, Gemini voice). Asks the brief first (long 16:9 or Short 9:16, narration voice, look, how the characters and every other asset are made - drawn in code, emoji or Gemini-generated - and music), writes a full draft of the story and every scene's transitions, animation, lighting, sound effects and quality for approval BEFORE building anything, then records the voice, builds the timeline, music and mix, animates with the pro-look effects library, checks it automatically and has a reviewer agent check the draft, an animatic and the final cut for defects against a fixed checklist, and renders one 1080p file with the upload sheet. Use this whenever the user wants a new video, explainer, Short, animation, MV or lyric video made, or wants to turn an idea or a script into a video, even if they only say make a video about X, can you animate this, or do a short on Y. Not for advice questions about YouTube or ideas only - those get an answer in words.
+  Make a YouTube video end to end with the videokit toolkit (Remotion, code-drawn animation, Gemini voice). Asks the brief first (long 16:9 or Short 9:16, narration voice, look, how the characters and every other asset are made - drawn in code, emoji or Gemini-generated - and music), writes a full draft of the story and every scene's transitions, animation, lighting, sound effects and quality, checks that every narration line follows from the one before, and sketches the story as a code-drawn storyboard, all for approval BEFORE building anything, then records the voice, builds the timeline, music and mix, animates with the pro-look effects library, checks it automatically and has a reviewer agent check the draft, an animatic and the final cut for defects against a fixed checklist, and renders one 1080p file with the upload sheet. Use this whenever the user wants a new video, explainer, Short, animation, MV or lyric video made, or wants to turn an idea or a script into a video, even if they only say make a video about X, can you animate this, or do a short on Y. Not for advice questions about YouTube or ideas only - those get an answer in words.
 ---
 
 # Make a video
@@ -12,7 +12,7 @@ The tools live in `<videokit>`, the videokit folder of this repo (read `referenc
 running anything). If `<videokit>` hasn't been replaced with a real path, ask the user where they cloned
 the repo (the folder holding `vk.py`), and use that path.
 
-The user cares most about three things, and they're why the process is shaped the way it is:
+The user cares most about five things, and they're why the process is shaped the way it is:
 
 1. **Nothing gets built before they approve a draft.** They want to see the story and exactly how every
    scene will look and sound - its transitions, animation, lighting, sound effects and quality - first.
@@ -24,6 +24,13 @@ The user cares most about three things, and they're why the process is shaped th
    the way. It checks the work for defects against a fixed 10-item checklist, and the user gets the video once
    no defect is open. `references/review.md` says how: who decides what, the checklist, the prompts, and when
    to stop. Reviews come early (the draft, the animatic), when changes are cheap, not only at the end.
+4. **They see the story as sketches before any video is made.** Every video gets a storyboard drawn in
+   code: one rough panel per beat, with the line said over it. It goes to the user with the draft, and
+   nothing is built until they approve it (draft.md, "The sketch").
+5. **The narration flows.** No line may arrive from nowhere. In "You now have two Thursdays. The second one
+   is slightly longer, and smells of toast", nothing says why it smells of toast, and the viewer hears it as
+   meaningless. Every line of every video, nonsense films included, goes through the flow check before
+   anyone sees the draft (draft.md, "The flow check").
 
 ## The stages
 
@@ -87,6 +94,23 @@ transition in and out, the lighting and colour, the sound effects and the music.
 lighting, transition and sound plans, the quality specs, the Shorts (if "both"), facts with sources, and
 the cost. Write 2-3 hook options too (each a first line and a first frame).
 
+**The flow check, on every video** (draft.md, "The flow check"). Go through script.md line by line and
+write the answers into plan.md's flow table:
+- what the line is about, named in the line itself or just said or shown;
+- which earlier line or picture it follows from;
+- for each new thing or detail it brings in (a smell, a pigeon), what in the story causes it.
+
+A line with an empty answer gets rewritten or cut. Then read the whole narration as someone who knows
+nothing about the plan. This holds for a nonsense film too: its premise may be absurd, but each line still
+follows from the one before.
+
+**The sketch, on every video** (draft.md, "The sketch"). Write a small script in the project
+(`sketch/storyboard.py`) that draws the story with this skill's `scripts/sketch_sheet.py`: one rough panel
+per narration line and per beat without a voice, in the video's shape, with the time, the line, the camera
+move and the sound under it. Code only: no generated pictures, no downloads, no voice, and no rendered
+scenes. It makes `out/sketch/storyboard-N.jpg`. Look at every sheet yourself before anyone else does: read
+the panels in order without the captions, and fix the plan wherever the story can't be followed.
+
 A Short follows draft.md's "The shape of a Short":
 - at most 32 s and 75 words;
 - one idea: a question opened in the first second, whose answer viewers can't guess;
@@ -98,22 +122,29 @@ A Short follows draft.md's "The shape of a Short":
   (then, but, so, if), and the picture moves on only in a way the viewer can follow;
 - an action with a sound at frame 0.
 
-**The draft review:** give the reviewer plan.md and script.md (review.md, "Starting it"). Then:
+**The draft review:** give the reviewer plan.md, script.md and the sketch sheets (review.md, "Starting
+it"). Then:
 - fix every defect it finds;
 - take or turn down its suggestions;
-- rework the line its cold read would swipe at;
+- rework the line its cold read would swipe at, and every line its flow read names;
+- redraw the sketch panels the fixes change;
 - take its hook pick into the draft;
 - log what you took and didn't in `out/review/decisions.md`.
 
-Then show the user a short summary in chat, with a link to `plan.md`:
+Then send the user the sketch sheets and a short summary in chat, with a link to `plan.md`:
 - the story in a few lines;
+- the narration in full, as it will be said;
 - the scenes as a compact list;
 - anything you need them to decide;
 - the length and the word count;
 - the reviewer's verdict, in one line.
 
-Ask for approval or changes, revise, and repeat until they say go. Do not record, generate or animate
-anything before that - this is the first rule of the whole process.
+Ask for approval or changes, revise (the sketch too), and repeat until they say go. Do not record,
+generate or animate anything before that - this is the first rule of the whole process. The sketch is the
+one thing made before their yes, and it costs nothing.
+
+If the story changes after the approval (a line rewritten, a beat added or dropped), run the flow check
+on the new lines, redraw the panels and show the user before building on.
 
 ### 2. Voice (if narrated)
 
@@ -245,7 +276,8 @@ video"). Once it's public, offer to run `vk.py tidy <folder> --yes`.
 
 `references/house-rules.md` has the standing rules - read it once per video. The short version:
 never print the API key; no generated images without a yes; never download songs or put other artists' lyrics
-on screen; "just asking" questions get answers, not builds; draft before building; 1080p only; the reviewer
+on screen; "just asking" questions get answers, not builds; draft before building; a code-drawn sketch of
+the story before any video; every narration line follows from the one before; 1080p only; the reviewer
 answers the stage questions, while the brief, the draft, a new voice, money and anything public stay with
 the user.
 
@@ -253,8 +285,9 @@ the user.
 
 - `references/review.md` - the reviewer agent: who decides what, the 10-item checklist, the prompts for
   each stage, the decision log, and when to stop.
-- `references/draft.md` - how to write the draft (plan.md) and present it, including the shape of a Short
-  (length, hook, pacing).
+- `references/draft.md` - how to write the draft (plan.md) and present it, including the flow check, the
+  sketch and the shape of a Short (length, hook, pacing).
+- `scripts/sketch_sheet.py` - draws the storyboard sheets: panels, stick figures, labelled props, arrows.
 - `references/topics.md` - a template for keeping ideas for the next Shorts: checked facts, what we'd see, and
   how each story turns.
 - `references/channel-numbers.md` - a template for the user's own YouTube numbers (stay rate per Short,

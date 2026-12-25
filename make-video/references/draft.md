@@ -80,12 +80,85 @@ template is in every new project (`plan.md`, from `<videokit>/template/plan.md`)
 - Give it a voice: a "you", a surprise, an opinion or a joke. The reviewer checks "personality", and a
   textbook script reads as AI.
 
+## The flow check (every video)
+
+A narration must be natural and have a flow. The fault to catch is a line that suddenly says something
+weird or meaningless. An example, from a nonsense Short called "Why you must never microwave a Tuesday":
+
+> You now have two Thursdays.
+> The second one is slightly longer, and smells of toast.
+
+It never says why it smells of toast. Nothing in the story made toast, so the line arrives from nowhere.
+The film was meant as nonsense, and the lesson is that nonsense still needs its own logic: the premise can
+be absurd, but every line after it follows from what came before.
+
+It applies to every video: long, Short, serious or absurd. Do it after script.md is written and before the
+sketch and the reviewer.
+
+**For each "> " line, answer three questions in plan.md's flow table:**
+
+1. **What is it about?** The subject is named in the line, or it is the thing the line before just named
+   or the picture is showing right now. "The second one" passes only if "one" can be nothing else.
+2. **What does it follow from?** Name the earlier line or picture that leads to it, and the link: then,
+   so, but, because, which means. "Nothing, it's a new joke" is an empty answer.
+3. **Where does each new thing come from?** List every thing, detail or claim the line brings in for the
+   first time (toast, a pigeon, a doctor). Each needs a cause the viewer has already heard or seen, or one
+   given in the same line. A detail there only to be funny or strange has no cause.
+
+A line with an empty answer is rewritten until it has one, or cut. For example:
+
+| Line | About | Follows from | New things, and their cause | Verdict |
+|---|---|---|---|---|
+| "The second one is slightly longer, and smells of toast." | the second Thursday (clear) | "You now have two Thursdays" | *longer*: no cause. *smells of toast*: no cause | rewrite |
+| "The second Thursday is the Tuesday you cooked, so it comes out warm and a little burnt." | the second Thursday | two Thursdays; the Tuesday went into the microwave | *warm, burnt*: it was microwaved (lines 1-4) | keep |
+
+**Then read it as a stranger.** Read the narration top to bottom as someone who has seen no plan and no
+pictures. Stop at any line where you'd think "wait, what?" or "why is it telling me this?" and fix it.
+Three quick tests:
+- take the line out: if nothing after it breaks and nothing is lost, it wasn't connected;
+- swap it with a neighbour: if nobody would notice, it isn't in a chain;
+- say it to a friend out loud: if you'd have to add "because..." for them, add it to the line.
+
+**What it doesn't forbid:** a surprise. A turn the viewer didn't expect is good when they can see, a
+second later, how it came from what they already knew. A cut-off or sudden ending is allowed when it is
+plainly on purpose.
+
+## The sketch (every video)
+
+The user approves the story from pictures before any voice, asset or scene exists.
+
+- **What it is:** a storyboard. One rough panel for every narration line, and one for every beat without a
+  voice, in the video's shape (9:16 or 16:9). Under each panel: its number, the seconds, the line said over
+  it, the camera move and the sound.
+- **Drawn in code only.** Use this skill's `scripts/sketch_sheet.py` (Python with Pillow; its top comment
+  shows how): stick figures with a face, labelled boxes and circles for props and places, red arrows for
+  what moves. No generated pictures, no downloaded pictures or models, no voice, no rendered scenes. It
+  should take minutes and cost nothing.
+- **Where it lives:** the script in `<project>/sketch/storyboard.py`, the sheets in
+  `<project>/out/sketch/storyboard-N.jpg` (six panels a sheet, so they can be read on a phone).
+- **What each panel must show:**
+  - who and what is in the frame, each with a label, placed and sized about where they will be;
+  - what changes in this beat, as an arrow with two or three words ("puts it in", "melts down");
+  - the face, where the feeling matters (calm, happy, sad, shock);
+  - a new thing arriving in the picture the way the plan says it arrives, not just already there.
+- **Rough on purpose.** It shows the story and the framing, not the look. Say so when you send it, so the
+  user doesn't judge the film's quality by the stick figures. The look gets its own picture later (the
+  style frames).
+- **Check it yourself first.** Open every sheet. Cover the captions and read the panels in order: can the
+  story be followed from the pictures alone? Then read the captions alone in order (the flow check again,
+  now with pictures). Does each line have a panel that shows it? Fix the plan and redraw before the
+  reviewer or the user sees it.
+- **Keep it true.** When the plan or script changes, redraw the panels it touches and bump the plan's
+  version. The approved sketch is part of the contract: build what it shows.
+
 ## Each section of plan.md
 
 1. **The brief** - the answers from stage 0, in a table.
 2. **The story** - a one-sentence logline, the hook, and the shape. For a long video: set-up → build →
    turn → payoff → ending. For a Short: the question → what happens, stranger at each beat, on screen →
-   why, in one line → the loop. One line per section on what happens and why it matters.
+   why, in one line → the loop. One line per section on what happens and why it matters. Then the **flow
+   table** ("The flow check" above): one row per narration line, with what it is about, what it follows
+   from, and the cause of each new thing. And a link to the **sketch** sheets ("The sketch" above).
 3. **Scene by scene** - the table. One row per shot (a section usually has 2-4 shots). Columns:
    - *Time* (film time, roughly) and *Narration* (or the words on screen).
    - *What we see* - the picture and what the character is doing in it (riding, pointing at, standing on,
@@ -125,13 +198,15 @@ template is in every new project (`plan.md`, from `<videokit>/template/plan.md`)
 
 ## Presenting it
 
-First the draft review (review.md): the reviewer reads plan.md and script.md. It checks the facts and
-the checklist as planned, and reads the script cold: where would a viewer swipe? Before the user sees the
-draft, fix its defects, decide on its suggestions and take its hook pick.
+First the draft review (review.md): the reviewer reads plan.md and script.md and looks at the sketch
+sheets. It checks the facts and the checklist as planned, reads the script cold (where would a viewer
+swipe?) and reads it for flow (which line comes from nowhere?). Before the user sees the draft, fix its
+defects, decide on its suggestions, take its hook pick and redraw the panels that changed.
 
-In chat, give:
+Send the sketch sheets, saying they are rough sketches of the story and not the look. In chat, give:
 - the logline;
 - the story in 4-6 lines;
+- the narration in full, line by line, so they can read how it flows;
 - the scenes as a compact numbered list, one line each: what we see, the transition, the standout light
   or sound idea;
 - the length and the word count;
@@ -140,5 +215,5 @@ In chat, give:
 - the questions;
 - a link to plan.md for the full table.
 
-Ask "approve, or what would you change?". Revise plan.md (bump "v2", "v3") until they say go. Keep the
+Ask "approve, or what would you change?". Revise plan.md and the sketch (bump "v2", "v3") until they say go. Keep the
 drafts short enough to read on a phone - the table carries the detail.

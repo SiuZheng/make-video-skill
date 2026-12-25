@@ -6,8 +6,14 @@ otherwise.
 - **Draft first.** No voice recording, image generation or animation until the user has approved plan.md
   (the story and every scene's transitions, animation, lighting, sound and quality), because rework after
   a render is slow.
+- **Sketch the story first, in code.** A storyboard of rough code-drawn panels, one per beat with its
+  line, goes to the user with the draft. No generated pictures or downloads for it. Nothing is recorded or
+  built until they approve it (draft.md, "The sketch").
+- **What it says has to flow.** No line may suddenly say something weird or meaningless: every line of
+  every video goes through the flow check, and the reviewer reads the script for it (draft.md, "The flow
+  check"). It covers nonsense films as well.
 - **The reviewer agent answers the questions along the way,** and the user gets the video once no defect is
-  open. One reviewer per video reviews the draft, the style frames, the animatic and the final, and picks the
+  open. One reviewer per video reviews the draft and its sketch, the style frames, the animatic and the final, and picks the
   title.
   - It checks for defects by the fixed checklist in review.md, and it doesn't score.
   - Deliver after at most one check of the fixes, and say what's still open.

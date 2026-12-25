@@ -31,6 +31,17 @@ answer, then the loop back into the start. No background line in seconds 3-10.
 1. **[Section]** - what happens and why it matters.
 2. ...
 
+**The flow check:** one row per narration line. A line with an empty answer is rewritten or cut before
+you see this.
+
+| # | Line | What it's about | What it follows from | New things in it, and what causes each |
+|---|---|---|---|---|
+| 1 | "First line..." | ... | (the opening) | ... |
+| 2 | ... | | line 1: so / then / but / because ... | |
+
+**The sketch:** `out/sketch/storyboard-1.jpg`, ... One rough code-drawn panel per beat, with its line. It
+shows the story and the framing, not the look.
+
 ## 3. Scene by scene
 
 Every row names its camera move (never locked), its depth layers, what moves besides the character, and a

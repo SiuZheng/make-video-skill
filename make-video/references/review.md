@@ -23,7 +23,7 @@ Lessons that shaped it:
 | Decision | Who |
 |---|---|
 | The brief (format, voice, look, characters, assets, music) | the user |
-| The draft (plan.md) | the reviewer first, then the user approves it (with the reviewer's verdict) |
+| The draft (plan.md, script.md and the sketch of the story) | the reviewer first, then the user approves it (with the sketch sheets and the reviewer's verdict) |
 | A new narration voice | the user, by ear. Agents can't hear, so the reviewer never picks a voice. A voice the user already picked needs no question |
 | Style frames, design choices along the way, the title | the reviewer |
 | The animatic and the final cut | the reviewer, by the defect check |
@@ -44,6 +44,7 @@ Lessons that shaped it:
   `decisions.md` and the latest reply, so it carries on instead of starting cold.
 - **Give it the files, not your conclusions:**
   - plan.md, script.md and youtube.md (and any `captions_<code>.srt`);
+  - the sketch sheets, `out/sketch/storyboard-N.jpg`;
   - the video, and the previous version;
   - `out/qa/<comp>_checks.md` (the automatic checks) and `decisions.md`.
 
@@ -67,7 +68,7 @@ template) go under **Channel notes**, never under defects.
 | 1 | Hook | For a Short (draft.md, "The shape of a Short"), any of these: frame 0 isn't an action with a sound; frame 0 isn't big and readable at phone size (the character at a third to two-thirds of the frame's height, with the object); the first frame is dark, grainy or nearly empty; there's no surprising claim or open question by about 1 s; the hook or the header gives away the answer; most viewers could guess the answer from the first line; it opens on "Fun fact:", a number or an instruction. A long video gets 3 s. |
 | 2 | One idea, length | A Short runs over 32 s or 75 words. It has more than one idea. Facts come after the answer. A fact is told twice. |
 | 3 | Accuracy | A number, direction, scale or on-screen word is wrong or misleading, or doesn't match the narration. |
-| 4 | Pacing, flow | A Short has a background line (history, a comparison, set-up) between 3 and 10 s. A line of a Short other than the last explains why or tells history: only the last line says why. A voice pause runs over ~0.7 s without being a deliberate beat. Nothing new happens for over 3 s while explaining (no gag, pose change or new picture). Something is too quick to read. **It feels disjointed (draft.md, "One continuous event, told in full sentences"):** a line is a fragment with no subject ("Bad idea."); a line doesn't follow from the one before (it could swap places with another unnoticed); a beat starts a fresh gag instead of growing out of the last; the picture jumps where the viewer can't follow (an item appears from nowhere, a whip away and back, an overlay that splits the frame). |
+| 4 | Pacing, flow | A Short has a background line (history, a comparison, set-up) between 3 and 10 s. A line of a Short other than the last explains why or tells history: only the last line says why. A voice pause runs over ~0.7 s without being a deliberate beat. Nothing new happens for over 3 s while explaining (no gag, pose change or new picture). Something is too quick to read. **It feels disjointed (draft.md, "One continuous event, told in full sentences"):** a line is a fragment with no subject ("Bad idea."); a line doesn't follow from the one before (it could swap places with another unnoticed); a beat starts a fresh gag instead of growing out of the last; the picture jumps where the viewer can't follow (an item appears from nowhere, a whip away and back, an overlay that splits the frame). **A line comes from nowhere, in any video, nonsense films included (draft.md, "The flow check"):** it isn't clear what the line is about; nothing said or shown before leads to it; it brings in a thing, detail or claim with no cause the viewer has heard or seen ("The second one is slightly longer, and smells of toast": nothing made toast); it could be taken out and nothing would be lost. An absurd premise is fine, and so is a surprise the viewer can trace back a second later. |
 | 5 | Visuals explain | A line has no picture that shows it. The key idea is only said, not seen. A line needs decoding (a metaphor stacked on a fact). In a Short, what the question is about isn't on screen and big at phone size from about 2 s to the end, or a beat passes without it changing, or the same trouble just happens again instead of getting worse. |
 | 6 | Readable | Text is under 44 px in a Short (30 in a long video), low in contrast, outside the safe zones, overlapping, or not up long enough to read. |
 | 7 | Polish | Motion is unmotivated or not eased. The light has no visible source or changes direction. There's a glitch, pop, uncovered edge or frozen frame. The character doesn't act in the scene. Something the character holds or touches passes through a hand or the body, or the face flickers between the drawings of an action (toolkit.md, "Actions with an item"). **The character stays the same:** the pose, face and action don't change for more than about 3 s (a bob or a sway alone doesn't count). **A shot sits still:** the camera doesn't move (at least a drift), there's no parallax depth, or nothing besides the character moves. An automatic "background sits still" note that stands is a defect. |
@@ -84,13 +85,23 @@ template) go under **Channel notes**, never under defects.
     reading on. You know more facts than they do, so ask whether most people scrolling past would
     already know or guess the answer (if so, that's an item 1 defect). Then read it as that viewer and
     name the line where you'd swipe, and why;
+  - **the flow read:** read script.md's "> " lines alone, top to bottom, as someone who has seen no plan.
+    For each line: what is it about, what earlier line leads to it, and does every new thing in it have a
+    cause already heard or seen? Quote every line that fails, say what is missing and give a rewrite. Each
+    is an item 4 defect. Don't trust plan.md's flow table: judge the lines yourself;
+  - **the sketch:** look at the sheets in `out/sketch/`. With the captions covered, can the story be
+    followed from the panels in order? Does every line have a panel that shows it (item 5)? Does anything
+    appear in a panel with no way of having got there (item 4)? Judge the story and the framing only: the
+    drawings are rough on purpose, so nothing about their look is a defect;
   - **the turn:** does the story turn the way the last Short's did (topics.md, "How the last ones turned")?
     That's a suggestion, not a defect.
 - **The animatic:**
   - every item except 7, since the polish comes later. Still list any shot that sits still (only the
     character moves) under "anything in the plan to change now": camera moves and depth layers are
     structure, not polish;
-  - the cold read again, on the animatic.
+  - the cold read again, on the animatic;
+  - whether it still tells the story the approved sketch shows. A beat added, dropped or reordered since
+    then goes under "anything in the plan to change now", for the user to see.
 - **The final:** all 10 items.
 
 **Pass (deliver):** no open defects.
@@ -100,6 +111,8 @@ template) go under **Channel notes**, never under defects.
 - **Defects:** worst first, each with a timestamp and its fix.
 - **Suggestions:** at most three, ranked, each saying what, where and how. They're optional.
 - **The cold read** (the draft and the animatic): the line where a viewer would swipe, and why.
+- **The flow read** (the draft): every line that comes from nowhere, quoted, with what is missing and a
+  rewrite; or "every line follows".
 - **Channel notes:** points about the channel as a whole. You pass them to the user when you deliver.
 - **From the second round:** which defects are fixed and which are still open.
 - **What it couldn't judge.**
@@ -116,8 +129,9 @@ stops the round-to-round drift.
 
 ## Rounds and when to stop
 
-- **The draft:** one review. Fix the defects and decide on the suggestions. Then show the user the draft,
-  with the reviewer's verdict, its cold read and its hook pick.
+- **The draft:** one review. Fix the defects and decide on the suggestions. If the flow read named any
+  line, send the reviewer the rewritten script once more, for the flow read only. Then show the user the
+  draft, with the sketch sheets, the reviewer's verdict, its cold read and its hook pick.
 - **The animatic:** one review, plus a second only if the first found structural problems: the hook, the
   order, dead stretches, or a background line in seconds 3-10. Fix the timing before the polish.
 - **The final:** one review, then one check of the fixes:
@@ -208,16 +222,23 @@ There's no score. Report defects (an item's rule broken, or something plainly wr
 suggestions. Judge by what this channel's tools make, not by studios. Anything only a different toolset or
 channel style would fix goes under Channel notes, never under defects.
 
-Now the draft: <project>/plan.md and <project>/script.md. Read no other notes. Check every fact against
-good sources. Send back:
+Now the draft: <project>/plan.md, <project>/script.md and the sketch of the story, drawn in code, in
+<project>/out/sketch/ (rough on purpose: judge the story and the framing, not the drawing). Read no other
+notes. Check every fact against good sources. Send back:
 1. Defects, worst first, each with its fix (items 4, 6, 7 and 8 as planned).
 2. The cold read: before reading on, answer script.md's first line the way an ordinary viewer would.
    Would most people scrolling past already know or guess the answer? Then read it as that viewer. At
    which line would you swipe, and why?
-3. Suggestions: at most three, ranked.
-4. The hook: pick one of these, or write a better one: <2-3 options, each a first line plus a first frame>.
-5. Channel notes.
-Keep it under about 600 words.
+3. The flow read: read script.md's "> " lines alone, in order, as someone who has seen no plan. Quote
+   every line where it isn't clear what it's about, nothing before leads to it, or a new thing or detail
+   has no cause the viewer has heard or seen. Say what's missing and give a rewrite. This goes for a
+   nonsense film too: absurd is fine, unconnected is not.
+4. The sketch: with the captions covered, can you follow the story from the panels? Which line has no
+   panel that shows it? What appears from nowhere?
+5. Suggestions: at most three, ranked.
+6. The hook: pick one of these, or write a better one: <2-3 options, each a first line plus a first frame>.
+7. Channel notes.
+Keep it under about 800 words.
 ```
 
 **A choice along the way:**
