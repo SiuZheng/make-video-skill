@@ -115,7 +115,8 @@ A Short follows draft.md's "The shape of a Short":
 - at most 32 s and 75 words;
 - one idea: a question opened in the first second, whose answer viewers can't guess;
 - what happens shows on the character, big on a phone, from about 2 s to the end, and gets stranger at each beat;
-- only the last line says why;
+- only the answer to the opening question waits for the last line; any other new thing gets its reason
+  where it comes up, in a few words;
 - no background line in seconds 3-10;
 - something happening every 2-3 s, each beat growing out of the last;
 - one continuous event, told in full sentences: every line has a subject and follows from the one before

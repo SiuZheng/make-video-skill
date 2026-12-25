@@ -28,7 +28,14 @@ template is in every new project (`plan.md`, from `<videokit>/template/plan.md`)
     3. **It stays on screen from about 2 s to the end and keeps changing.** The eyes sting, turn red, flood,
        blur. Each beat is the next stage, and the trouble gets worse, so people keep watching to see what it
        does next. When the same trouble just happens again and again, they leave.
-    4. **Only the last line says why.** Every other line says what happens next.
+    4. **Only the answer to the opening question waits for the last line.** Every other line says what
+       happens next.
+       - The answer to the first line's question comes only in the last line, and no earlier line gives
+         it away.
+       - Any other new thing gets its reason where it comes up, inside the line that brings it in, in a
+         few words: "so", "because", "which means". That is what the flow check below asks for.
+       - A reason never becomes a line of its own before the end. A whole line of explanation, history
+         or comparison is still background, and still costs viewers.
 
     If what happens can't be seen, or would be small, pick another topic. Each new Short gets a row in
     channel-numbers.md's picture test, so these rules keep being checked.
@@ -37,13 +44,14 @@ template is in every new project (`plan.md`, from `<videokit>/template/plan.md`)
     get replayed more. If the recorded voice runs over, cut lines; don't speed the voice up.
   - **One idea: one question and its answer.** Extra facts are Shorts of their own. Nothing comes after
     the answer.
-  - **Open a question in the first second; keep the why for the end.** The first line is under about
+  - **Open a question in the first second; keep its answer for the end.** The first line is under about
     10 words: a question nobody can answer yet, or a surprising claim that leaves something open.
     - Good: "What happens if you stop blinking?" or "An octopus has three hearts. One stops when it swims."
     - Not: a closed fact, such as "An octopus has three hearts", or a question with an obvious answer.
 
     The header poses the claim or the question, never the answer. What happens plays out on screen as the
-    Short goes; why it happens lands in the last seconds, and the loop starts the question again.
+    Short goes; the why of that opening question lands in the last seconds, and the loop starts the question
+    again.
   - **Seconds 3-10: no background.** That's where Shorts lose people fastest, on the first line of background
     after the hook: some history ("In 1928, a doctor noticed...") or a comparison ("Normally, your eyes...").
     Put something happening there instead: the character tries it, it goes wrong, it gets stranger.
@@ -104,6 +112,9 @@ sketch and the reviewer.
 3. **Where does each new thing come from?** List every thing, detail or claim the line brings in for the
    first time (toast, a pigeon, a doctor). Each needs a cause the viewer has already heard or seen, or one
    given in the same line. A detail there only to be funny or strange has no cause.
+
+In a Short, this sits beside "Only the answer to the opening question waits for the last line": give each
+new thing its cause in a few words inside its own line, and keep the opening question's answer for the end.
 
 A line with an empty answer is rewritten until it has one, or cut. For example:
 
